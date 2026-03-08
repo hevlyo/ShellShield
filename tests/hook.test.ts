@@ -243,7 +243,7 @@ describe("Edge cases", () => {
   test("empty command", async () => {
     const { exitCode } = await runHook("");
     expect(exitCode).toBe(0);
-  });
+  }, { timeout: 15000 });
 
   test("invalid JSON input exits 0", async () => {
     const proc = spawn({

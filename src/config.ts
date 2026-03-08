@@ -77,8 +77,9 @@ function loadConfigFile(): Partial<Config> {
 
   const homePath = join(homedir(), ".shellshield.json");
 
-  const homeConfig = readConfigFile(homePath);
   const localConfig = localPath ? readConfigFile(localPath) : null;
+  const homeConfig =
+    localPath && localPath === homePath ? localConfig : readConfigFile(homePath);
 
   const blockedSource = localConfig?.blocked ?? homeConfig?.blocked;
   const allowedSource = localConfig?.allowed ?? homeConfig?.allowed;

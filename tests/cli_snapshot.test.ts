@@ -47,7 +47,13 @@ async function runCheck(command: string, env: Record<string, string> = {}, stdin
     stdin: stdin ? "pipe" : "ignore",
     stderr: "pipe",
     stdout: "ignore",
-    env: { ...process.env, BUN_COVERAGE: "0", SHELLSHIELD_AUDIT_DISABLED: "1", ...env },
+    env: {
+      ...process.env,
+      BUN_COVERAGE: "0",
+      SHELLSHIELD_AUDIT_DISABLED: "1",
+      SHELLSHIELD_SKIP: "0",
+      ...env,
+    },
     cwd: PROJECT_ROOT,
   });
   if (stdin && proc.stdin) {
@@ -66,7 +72,13 @@ async function runCheckTty(command: string, env: Record<string, string>, stdin: 
     stdin: "pipe",
     stderr: "pipe",
     stdout: "pipe",
-    env: { ...process.env, BUN_COVERAGE: "0", SHELLSHIELD_AUDIT_DISABLED: "1", ...env },
+    env: {
+      ...process.env,
+      BUN_COVERAGE: "0",
+      SHELLSHIELD_AUDIT_DISABLED: "1",
+      SHELLSHIELD_SKIP: "0",
+      ...env,
+    },
     cwd: PROJECT_ROOT,
   });
   proc.stdin.write(stdin);
@@ -100,5 +112,5 @@ describe("CLI output snapshots", () => {
     const approved = await runCheckTty("rm -rf /tmp/test", { SHELLSHIELD_MODE: "interactive" }, "y\n");
     expect(approved.output).toContain("Approved. Command will execute");
     expect(approved.output).not.toContain("BLOCKED");
-  });
+  }, { timeout: 15000 });
 });

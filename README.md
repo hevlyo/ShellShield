@@ -353,9 +353,11 @@ shellshield --select-mode
 ### Environment Variables
 - `SHELLSHIELD_THRESHOLD`: max files per delete (default: 50)
 - `SHELLSHIELD_MODE`: set `permissive` or `interactive`
+- `SHELLSHIELD_AUDIT_MODE`: set `all`, `blocked`, or `off` (default: `all`; `blocked` is recommended for interactive shell hooks)
 - `SHELLSHIELD_SKIP`: bypass checks for next command (values: `1`, `true`, `yes`, `on`, `enable`, `enabled`)
 - `SHELLSHIELD_MAX_SUBSHELL_DEPTH`: max nested `sh -c` analysis depth (default: 5)
 - Recommended: keep between `3` and `6` for low overhead; raise only if you rely on deep nested shells.
+- `SHELLSHIELD_AUDIT_DISABLED=1`: legacy alias for `SHELLSHIELD_AUDIT_MODE=off`
 
 #### Bypass Examples
 ```bash
